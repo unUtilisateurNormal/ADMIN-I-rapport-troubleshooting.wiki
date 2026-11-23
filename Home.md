@@ -212,9 +212,57 @@ named -g
 /etc/bind/named.conf
 ```
 
+## Bug observé et teste du bug + preuve du bug 
 
+1.1 Pas d'accès à Internet ?
 
+Le client se plaint qu'il n'est pas accès à Internet 
 
+Mais lorsque l'on fait un ping vers internet, le ping marche et répond, la connectivité vers Internet est donc présente !
+On peut donc écarter cet possibilité car le client à bien accès à Internet.
 
+Ping vers l'adresse **8.8.8.8** (google dns) depuis **le poste de Direction.**
+
+![ping preuve succès](https://github.com/user-attachments/assets/93eb4dd3-d3ba-4a23-b928-0cbca955335a)
+
+1.2 Pas d'accès au service interne de l'entreprise ? 
+
+Le client s'est plaint qu'il n'est pas accès à Internet, on l'a donc écarter en prouvant ci-dessus qu'il pouvait bien communiquer vers Internet en utilisant l'outils ping.
+
+Mais un autre problème qui s'en est plaint est qui lui est bien le bug à report -> pas d'accès au service interne de l'entreprise, tels que le résolveur DNS càd lors d'une requête DNS la traduction échoue, le domaine woodytoys.lab.
+
+Démonstration des bug 
+
+1. Résolveur DNS
+- requête DNS via le terminal avec l'outil dig
+```bash
+dig @192.168.0.2 www.google.com
+```
+
+Résultat de la requête DNS qui ne donne pas l'ip du TLD ... 
+
+![](https://github.com/user-attachments/assets/e3f7f470-b23f-426e-b172-89ec88fda112)
+
+Trace wireshark montrant le refus de la part du résolveur DNS pour le RR de type A(demande d'ipV4) du domaine google.com
+
+capture prise au niveau du résolveur DNS
+
+![](https://github.com/user-attachments/assets/c06c8e09-b5a5-4a0e-9d8b-a1306507d894)
+
+capture wireshark
+
+![trace wireshark - dns resolveur](https://github.com/user-attachments/assets/c504bc44-688f-4923-9f51-364872852021)
+
+2. Pas d'accès au service interne de l'entreprise -> au domaine woodytoys.lab
+
+2.1. le service web 
+
+lorsque l'on fait un ping vers www.woodytoys.lab qui est le service web interne de l'entreprise, le ping ne répond pas.
+
+![](https://github.com/user-attachments/assets/f73302f5-e493-4c21-b2ac-0d34d7ad3a61)
+
+2.2 le service mail 
+
+![](https://github.com/user-attachments/assets/22d959c4-9c18-4c5b-95c0-27df05727271)
 
 
