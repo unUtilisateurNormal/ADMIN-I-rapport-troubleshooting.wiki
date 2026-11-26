@@ -265,4 +265,3 @@ lorsque l'on fait un ping depuis le poste de Direction vers www.woodytoys.lab qu
 
 ![](https://github.com/user-attachments/assets/22d959c4-9c18-4c5b-95c0-27df05727271)
 
-
