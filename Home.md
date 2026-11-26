@@ -257,7 +257,7 @@ capture wireshark
 
 2.1. le service web 
 
-lorsque l'on fait un ping vers www.woodytoys.lab qui est le service web interne de l'entreprise, le ping ne répond pas.
+lorsque l'on fait un ping depuis le poste de Direction vers www.woodytoys.lab qui est le service web interne de l'entreprise, le ping ne répond pas.
 
 ![](https://github.com/user-attachments/assets/f73302f5-e493-4c21-b2ac-0d34d7ad3a61)
 
